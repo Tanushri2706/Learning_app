@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OOP Concepts in C++ - Inheritance, Polymorphism, Encapsulation, Abstraction">
+    <title>OOP Concepts | ByteAcademy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <button class="sidebar-toggle" aria-label="Toggle Menu">☰</button>
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">💡</div>
+            <div><h2>ByteAcademy</h2><small>Learn Byte by Byte</small></div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-section-title">Overview</div>
+            <a href="index.html" class="nav-link"><span class="nav-icon">📊</span> Dashboard</a>
+            <div class="nav-section-title">Visualizers</div>
+            <a href="expression.html" class="nav-link"><span class="nav-icon">📚</span> Expression Converter</a>
+            <a href="array.html" class="nav-link"><span class="nav-icon">📊</span> Array Operations</a>
+            <a href="lru.html" class="nav-link"><span class="nav-icon">💾</span> LRU Cache</a>
+            <a href="graph.html" class="nav-link"><span class="nav-icon">🔗</span> Graph Traversal</a>
+            <div class="nav-section-title">Concepts</div>
+            <a href="oop.html" class="nav-link"><span class="nav-icon">🏗️</span> OOP in C++</a>
+</div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>OOP Concepts in C++</h1>
+                <p>Inheritance, Polymorphism, Encapsulation & Abstraction</p>
+            </div>
+            <button class="theme-toggle" aria-label="Toggle Theme">☀️</button>
+        </div>
+
+        <!-- Overview -->
+        <div class="theory-box fade-in mb-4">
+            <h4>📖 Object-Oriented Programming</h4>
+            <p>OOP is a programming paradigm based on <strong>objects</strong> that contain data (attributes) and code (methods). The four pillars of OOP are: <strong>Encapsulation</strong>, <strong>Abstraction</strong>, <strong>Inheritance</strong>, and <strong>Polymorphism</strong>.</p>
+        </div>
+
+        <!-- Four Pillars -->
+        <div class="row g-4 mb-4">
+            <!-- Encapsulation -->
+            <div class="col-md-6 fade-in">
+                <div class="glass-card concept-card encapsulation">
+                    <h4 style="font-weight:700;color:var(--accent-emerald);">🔒 Encapsulation</h4>
+                    <p style="color:var(--text-secondary);margin:12px 0;">Bundling data and methods that operate on that data within a single class, restricting direct access to some components.</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="filename">Encapsulation Example</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="keyword">class</span> <span class="type">BankAccount</span> {
+<span class="keyword">private</span>:
+    <span class="keyword">double</span> balance;  <span class="comment">// Hidden from outside</span>
+
+<span class="keyword">public</span>:
+    <span class="comment">// Controlled access via methods</span>
+    <span class="keyword">void</span> <span class="function">deposit</span>(<span class="keyword">double</span> amount) {
+        <span class="keyword">if</span> (amount > <span class="number">0</span>)
+            balance += amount;
+    }
+
+    <span class="keyword">double</span> <span class="function">getBalance</span>() {
+        <span class="keyword">return</span> balance;  <span class="comment">// Read-only access</span>
+    }
+};</code></pre>
+                    </div>
+                    <div class="theory-box mt-3">
+                        <p><strong>Key Point:</strong> <code>private</code> members can only be accessed within the class. Public <strong>getters/setters</strong> provide controlled access. This protects data integrity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Abstraction -->
+            <div class="col-md-6 fade-in">
+                <div class="glass-card concept-card abstraction">
+                    <h4 style="font-weight:700;color:var(--accent-amber);">🎭 Abstraction</h4>
+                    <p style="color:var(--text-secondary);margin:12px 0;">Hiding complex implementation details and showing only essential features. Achieved via abstract classes and pure virtual functions.</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="filename">Abstraction Example</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="comment">// Abstract class - cannot instantiate</span>
+<span class="keyword">class</span> <span class="type">Shape</span> {
+<span class="keyword">public</span>:
+    <span class="comment">// Pure virtual function (= 0)</span>
+    <span class="keyword">virtual</span> <span class="keyword">double</span> <span class="function">area</span>() = <span class="number">0</span>;
+    <span class="keyword">virtual</span> <span class="keyword">double</span> <span class="function">perimeter</span>() = <span class="number">0</span>;
+
+    <span class="keyword">void</span> <span class="function">display</span>() {
+        cout &lt;&lt; <span class="string">"Area: "</span> &lt;&lt; <span class="function">area</span>()
+             &lt;&lt; <span class="string">" Perimeter: "</span> &lt;&lt; <span class="function">perimeter</span>();
+    }
+};
+
+<span class="comment">// Shape s; // ERROR! Can't instantiate</span></code></pre>
+                    </div>
+                    <div class="theory-box mt-3">
+                        <p><strong>Key Point:</strong> Classes with <code>= 0</code> (pure virtual) functions are <strong>abstract</strong>. They define a contract that derived classes must fulfill.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inheritance -->
+            <div class="col-md-6 fade-in">
+                <div class="glass-card concept-card inheritance">
+                    <h4 style="font-weight:700;color:var(--accent-blue);">🧬 Inheritance</h4>
+                    <p style="color:var(--text-secondary);margin:12px 0;">A class (child/derived) inherits properties and methods from another class (parent/base), enabling code reuse.</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="filename">Inheritance Example</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="comment">// Base class</span>
+<span class="keyword">class</span> <span class="type">Animal</span> {
+<span class="keyword">protected</span>:
+    <span class="keyword">string</span> name;
+<span class="keyword">public</span>:
+    <span class="function">Animal</span>(<span class="keyword">string</span> n) : name(n) {}
+    <span class="keyword">virtual</span> <span class="keyword">void</span> <span class="function">speak</span>() {
+        cout &lt;&lt; name &lt;&lt; <span class="string">" makes a sound"</span>;
+    }
+};
+
+<span class="comment">// Derived class</span>
+<span class="keyword">class</span> <span class="type">Dog</span> : <span class="keyword">public</span> <span class="type">Animal</span> {
+<span class="keyword">public</span>:
+    <span class="function">Dog</span>(<span class="keyword">string</span> n) : <span class="function">Animal</span>(n) {}
+    <span class="keyword">void</span> <span class="function">speak</span>() <span class="keyword">override</span> {
+        cout &lt;&lt; name &lt;&lt; <span class="string">" says Woof!"</span>;
+    }
+};</code></pre>
+                    </div>
+                    <div class="theory-box mt-3">
+                        <p><strong>Key Point:</strong> <code>Dog</code> inherits <code>name</code> from <code>Animal</code>. The <code>: public Animal</code> syntax establishes an IS-A relationship. Dog IS-A Animal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polymorphism -->
+            <div class="col-md-6 fade-in">
+                <div class="glass-card concept-card polymorphism">
+                    <h4 style="font-weight:700;color:var(--accent-purple);">🔄 Polymorphism</h4>
+                    <p style="color:var(--text-secondary);margin:12px 0;">Same function call, different behavior. A base class pointer can call derived class methods at runtime.</p>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="filename">Polymorphism Example</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="comment">// Runtime Polymorphism</span>
+<span class="type">Shape</span>* shapes[<span class="number">3</span>];
+shapes[<span class="number">0</span>] = <span class="keyword">new</span> <span class="type">Circle</span>(<span class="number">5.0</span>);
+shapes[<span class="number">1</span>] = <span class="keyword">new</span> <span class="type">Rectangle</span>(<span class="number">4.0</span>, <span class="number">6.0</span>);
+shapes[<span class="number">2</span>] = <span class="keyword">new</span> <span class="type">Triangle</span>(<span class="number">3.0</span>, <span class="number">4.0</span>, <span class="number">5.0</span>);
+
+<span class="comment">// Same call → different results!</span>
+<span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; <span class="number">3</span>; i++) {
+    shapes[i]-&gt;<span class="function">area</span>();
+    <span class="comment">// Circle: π*r²</span>
+    <span class="comment">// Rectangle: l*w</span>
+    <span class="comment">// Triangle: Heron's formula</span>
+}</code></pre>
+                    </div>
+                    <div class="theory-box mt-3">
+                        <p><strong>Key Point:</strong> <code>virtual</code> + <code>override</code> enable runtime polymorphism. The correct <code>area()</code> is called based on the <strong>actual object type</strong>, not the pointer type.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full OOP Example -->
+        <div class="glass-card fade-in mb-4">
+            <h4 class="mb-3" style="font-weight:700;">📝 Complete OOP Example — Shape Hierarchy</h4>
+            <p style="color:var(--text-secondary);margin-bottom:16px;">This example demonstrates all four OOP pillars working together in a real C++ class hierarchy.</p>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <span class="filename">oop_concepts.cpp (complete)</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code><span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;cmath&gt;</span>
+<span class="keyword">using namespace</span> std;
+
+<span class="comment">// ABSTRACTION + ENCAPSULATION</span>
+<span class="keyword">class</span> <span class="type">Shape</span> {
+<span class="keyword">protected</span>:
+    <span class="keyword">string</span> name;   <span class="comment">// Encapsulated data</span>
+    <span class="keyword">string</span> color;
+<span class="keyword">public</span>:
+    <span class="function">Shape</span>(<span class="keyword">string</span> n, <span class="keyword">string</span> c) : name(n), color(c) {}
+
+    <span class="keyword">virtual</span> <span class="keyword">double</span> <span class="function">area</span>() = <span class="number">0</span>;       <span class="comment">// Pure virtual (Abstraction)</span>
+    <span class="keyword">virtual</span> <span class="keyword">double</span> <span class="function">perimeter</span>() = <span class="number">0</span>;  <span class="comment">// Pure virtual</span>
+
+    <span class="keyword">virtual</span> <span class="keyword">void</span> <span class="function">display</span>() {
+        cout &lt;&lt; name &lt;&lt; <span class="string">" | Color: "</span> &lt;&lt; color
+             &lt;&lt; <span class="string">" | Area: "</span> &lt;&lt; <span class="function">area</span>()
+             &lt;&lt; <span class="string">" | Perimeter: "</span> &lt;&lt; <span class="function">perimeter</span>() &lt;&lt; endl;
+    }
+
+    <span class="keyword">string</span> <span class="function">getName</span>() { <span class="keyword">return</span> name; }  <span class="comment">// Getter (Encapsulation)</span>
+    <span class="keyword">virtual</span> ~<span class="function">Shape</span>() {}
+};
+
+<span class="comment">// INHERITANCE: Circle extends Shape</span>
+<span class="keyword">class</span> <span class="type">Circle</span> : <span class="keyword">public</span> <span class="type">Shape</span> {
+<span class="keyword">private</span>:
+    <span class="keyword">double</span> radius;
+<span class="keyword">public</span>:
+    <span class="function">Circle</span>(<span class="keyword">double</span> r, <span class="keyword">string</span> c = <span class="string">"Red"</span>)
+        : <span class="function">Shape</span>(<span class="string">"Circle"</span>, c), radius(r) {}
+
+    <span class="comment">// POLYMORPHISM: Override base class methods</span>
+    <span class="keyword">double</span> <span class="function">area</span>() <span class="keyword">override</span> {
+        <span class="keyword">return</span> M_PI * radius * radius;
+    }
+    <span class="keyword">double</span> <span class="function">perimeter</span>() <span class="keyword">override</span> {
+        <span class="keyword">return</span> <span class="number">2</span> * M_PI * radius;
+    }
+};
+
+<span class="comment">// INHERITANCE: Rectangle extends Shape</span>
+<span class="keyword">class</span> <span class="type">Rectangle</span> : <span class="keyword">public</span> <span class="type">Shape</span> {
+<span class="keyword">private</span>:
+    <span class="keyword">double</span> length, width;
+<span class="keyword">public</span>:
+    <span class="function">Rectangle</span>(<span class="keyword">double</span> l, <span class="keyword">double</span> w, <span class="keyword">string</span> c = <span class="string">"Blue"</span>)
+        : <span class="function">Shape</span>(<span class="string">"Rectangle"</span>, c), length(l), width(w) {}
+
+    <span class="keyword">double</span> <span class="function">area</span>() <span class="keyword">override</span> { <span class="keyword">return</span> length * width; }
+    <span class="keyword">double</span> <span class="function">perimeter</span>() <span class="keyword">override</span> { <span class="keyword">return</span> <span class="number">2</span> * (length + width); }
+};
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="comment">// Polymorphism: Base pointers, derived objects</span>
+    <span class="type">Shape</span>* shapes[<span class="number">2</span>];
+    shapes[<span class="number">0</span>] = <span class="keyword">new</span> <span class="type">Circle</span>(<span class="number">5.0</span>);
+    shapes[<span class="number">1</span>] = <span class="keyword">new</span> <span class="type">Rectangle</span>(<span class="number">4.0</span>, <span class="number">6.0</span>);
+
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; <span class="number">2</span>; i++)
+        shapes[i]-&gt;<span class="function">display</span>();  <span class="comment">// Different output!</span>
+
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; <span class="number">2</span>; i++)
+        <span class="keyword">delete</span> shapes[i];
+
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="glass-card fade-in mb-4">
+            <h4 class="mb-3" style="font-weight:700;">📊 OOP Concepts Comparison</h4>
+            <div class="table-responsive">
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Definition</th>
+                            <th>C++ Mechanism</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="color:var(--accent-emerald);font-weight:600;">Encapsulation</td>
+                            <td>Hiding data within a class</td>
+                            <td><code>private</code>, <code>protected</code>, getters/setters</td>
+                            <td>Private <code>balance</code> in BankAccount</td>
+                        </tr>
+                        <tr>
+                            <td style="color:var(--accent-amber);font-weight:600;">Abstraction</td>
+                            <td>Hiding implementation details</td>
+                            <td>Pure virtual functions (<code>= 0</code>)</td>
+                            <td>Abstract <code>Shape</code> class</td>
+                        </tr>
+                        <tr>
+                            <td style="color:var(--accent-blue);font-weight:600;">Inheritance</td>
+                            <td>Deriving new class from existing</td>
+                            <td><code>class Dog : public Animal</code></td>
+                            <td>Circle extends Shape</td>
+                        </tr>
+                        <tr>
+                            <td style="color:var(--accent-purple);font-weight:600;">Polymorphism</td>
+                            <td>Same call, different behavior</td>
+                            <td><code>virtual</code> + <code>override</code></td>
+                            <td><code>shape->area()</code> varies by type</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="text-center mt-5 pb-4" style="color:var(--text-muted); font-size:13px;">
+            <p>&copy; 2026 ByteAcademy</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

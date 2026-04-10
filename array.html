@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Array Operations Visualizer - Linear Search, Binary Search, and Duplicate Detection">
+    <title>Array Operations | ByteAcademy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <button class="sidebar-toggle" aria-label="Toggle Menu">☰</button>
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">💡</div>
+            <div><h2>ByteAcademy</h2><small>Learn Byte by Byte</small></div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-section-title">Overview</div>
+            <a href="index.html" class="nav-link"><span class="nav-icon">📊</span> Dashboard</a>
+            <div class="nav-section-title">Visualizers</div>
+            <a href="expression.html" class="nav-link"><span class="nav-icon">📚</span> Expression Converter</a>
+            <a href="array.html" class="nav-link"><span class="nav-icon">📊</span> Array Operations</a>
+            <a href="lru.html" class="nav-link"><span class="nav-icon">💾</span> LRU Cache</a>
+            <a href="graph.html" class="nav-link"><span class="nav-icon">🔗</span> Graph Traversal</a>
+            <div class="nav-section-title">Concepts</div>
+            <a href="oop.html" class="nav-link"><span class="nav-icon">🏗️</span> OOP in C++</a>
+</div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Array Operations</h1>
+                <p>Linear Search, Binary Search & Duplicate Detection with OOP</p>
+            </div>
+            <button class="theme-toggle" aria-label="Toggle Theme">☀️</button>
+        </div>
+
+        <div class="theory-box fade-in mb-4">
+            <h4>📖 Concepts</h4>
+            <p><strong>Linear Search</strong>: O(n) - checks each element sequentially. <strong>Binary Search</strong>: O(log n) - requires sorted array, divides search space in half. <strong>Duplicate Detection</strong>: Uses a set to find repeated elements.</p>
+            <p>The C++ code demonstrates <strong>OOP</strong>: <code>SearchBase</code> (abstract class) → <code>LinearSearch</code>, <code>BinarySearch</code> (derived classes) with <strong>polymorphism</strong>.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Controls -->
+            <div class="col-lg-4">
+                <div class="glass-card fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">Controls</h5>
+                    <div class="mb-3">
+                        <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Array (comma-separated)</label>
+                        <input type="text" id="arrayInput" class="form-control-custom" placeholder="e.g. 5,3,8,1,9,2,7" value="12,5,23,8,17,3,19,42,7,15">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Operation</label>
+                        <select id="operation" class="form-select-custom" onchange="toggleTarget()">
+                            <option value="linear">Linear Search</option>
+                            <option value="binary">Binary Search</option>
+                            <option value="duplicates">Find Duplicates</option>
+                        </select>
+                    </div>
+                    <div class="mb-3" id="targetGroup">
+                        <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Target Value</label>
+                        <input type="number" id="targetInput" class="form-control-custom" placeholder="e.g. 8" value="17">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Speed</label>
+                        <input type="range" id="speedSlider" class="form-range" min="200" max="1500" value="600" step="100">
+                    </div>
+                    <button id="runBtn" class="btn-primary-custom w-100" onclick="runArrayOp()">▶ Run</button>
+
+                    <div id="resultBox" class="mt-4" style="display:none;">
+                        <label style="color:var(--text-secondary);font-size:13px;">Result</label>
+                        <div class="form-control-custom" style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;" id="resultText"></div>
+                    </div>
+                </div>
+
+                <!-- Step Log -->
+                <div class="glass-card mt-4 fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">Step Log</h5>
+                    <div class="step-log" id="stepLog">
+                        <div class="step" style="color:var(--text-muted);">Click "Run" to start...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization -->
+            <div class="col-lg-8">
+                <div class="glass-card fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">Array Visualization</h5>
+                    <div class="array-container" id="arrayViz">
+                        <div style="color:var(--text-muted);font-size:13px;">Enter array and click Run</div>
+                    </div>
+                </div>
+
+                <!-- C++ Code -->
+                <div class="glass-card mt-4 fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">💻 C++ Code (OOP with Polymorphism)</h5>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="filename">array_operations.cpp</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="comment">// Abstract Base Class</span>
+<span class="keyword">class</span> <span class="type">SearchBase</span> {
+<span class="keyword">protected</span>:
+    <span class="type">vector</span>&lt;<span class="keyword">int</span>&gt; arr;
+<span class="keyword">public</span>:
+    <span class="function">SearchBase</span>(<span class="type">vector</span>&lt;<span class="keyword">int</span>&gt; input) : arr(input) {}
+    <span class="keyword">virtual</span> <span class="keyword">int</span> <span class="function">search</span>(<span class="keyword">int</span> target) = <span class="number">0</span>; <span class="comment">// Pure virtual</span>
+};
+
+<span class="comment">// Derived: Linear Search</span>
+<span class="keyword">class</span> <span class="type">LinearSearch</span> : <span class="keyword">public</span> <span class="type">SearchBase</span> {
+<span class="keyword">public</span>:
+    <span class="keyword">int</span> <span class="function">search</span>(<span class="keyword">int</span> target) <span class="keyword">override</span> {
+        <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; arr.<span class="function">size</span>(); i++)
+            <span class="keyword">if</span> (arr[i] <span class="operator">==</span> target) <span class="keyword">return</span> i;
+        <span class="keyword">return</span> <span class="number">-1</span>;
+    }
+};
+
+<span class="comment">// Derived: Binary Search</span>
+<span class="keyword">class</span> <span class="type">BinarySearch</span> : <span class="keyword">public</span> <span class="type">SearchBase</span> {
+<span class="keyword">public</span>:
+    <span class="keyword">int</span> <span class="function">search</span>(<span class="keyword">int</span> target) <span class="keyword">override</span> {
+        <span class="keyword">int</span> low = <span class="number">0</span>, high = arr.<span class="function">size</span>() - <span class="number">1</span>;
+        <span class="keyword">while</span> (low <span class="operator">&lt;=</span> high) {
+            <span class="keyword">int</span> mid = low + (high - low) / <span class="number">2</span>;
+            <span class="keyword">if</span> (arr[mid] <span class="operator">==</span> target) <span class="keyword">return</span> mid;
+            <span class="keyword">else if</span> (arr[mid] <span class="operator">&lt;</span> target) low = mid + <span class="number">1</span>;
+            <span class="keyword">else</span> high = mid - <span class="number">1</span>;
+        }
+        <span class="keyword">return</span> <span class="number">-1</span>;
+    }
+};
+
+<span class="comment">// Polymorphism in action:</span>
+<span class="type">SearchBase</span>* searcher = <span class="keyword">new</span> <span class="type">LinearSearch</span>(arr);
+searcher-><span class="function">search</span>(target); <span class="comment">// Calls LinearSearch::search</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center mt-5 pb-4" style="color:var(--text-muted); font-size:13px;">
+            <p>&copy; 2026 ByteAcademy</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/array.js"></script>
+</body>
+</html>

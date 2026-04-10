@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Infix to Postfix and Prefix Expression Converter with Stack Animation">
+    <title>Expression Converter | ByteAcademy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <button class="sidebar-toggle" aria-label="Toggle Menu">☰</button>
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">💡</div>
+            <div><h2>ByteAcademy</h2><small>Learn Byte by Byte</small></div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-section-title">Overview</div>
+            <a href="index.html" class="nav-link"><span class="nav-icon">📊</span> Dashboard</a>
+            <div class="nav-section-title">Visualizers</div>
+            <a href="expression.html" class="nav-link"><span class="nav-icon">📚</span> Expression Converter</a>
+            <a href="array.html" class="nav-link"><span class="nav-icon">📊</span> Array Operations</a>
+            <a href="lru.html" class="nav-link"><span class="nav-icon">💾</span> LRU Cache</a>
+            <a href="graph.html" class="nav-link"><span class="nav-icon">🔗</span> Graph Traversal</a>
+            <div class="nav-section-title">Concepts</div>
+            <a href="oop.html" class="nav-link"><span class="nav-icon">🏗️</span> OOP in C++</a>
+</div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Expression Converter</h1>
+                <p>Infix → Postfix / Prefix conversion using Stack</p>
+            </div>
+            <button class="theme-toggle" aria-label="Toggle Theme">☀️</button>
+        </div>
+
+        <!-- Theory -->
+        <div class="theory-box fade-in mb-4">
+            <h4>📖 How it Works</h4>
+            <p><strong>Infix</strong>: Operators between operands (A+B). <strong>Postfix</strong>: Operators after operands (AB+). <strong>Prefix</strong>: Operators before operands (+AB).</p>
+            <p>The algorithm uses a <strong>Stack</strong> to temporarily hold operators and respects operator precedence: <code>^</code> > <code>* /</code> > <code>+ -</code>.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Controls -->
+            <div class="col-lg-5">
+                <div class="glass-card fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">Controls</h5>
+                    <div class="mb-3">
+                        <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Infix Expression</label>
+                        <input type="text" id="expressionInput" class="form-control-custom" placeholder="e.g. A+(B*C-(D/E^F)*G)*H" value="A+(B*C)">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Conversion Type</label>
+                        <select id="conversionType" class="form-select-custom">
+                            <option value="postfix">Infix → Postfix</option>
+                            <option value="prefix">Infix → Prefix</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Animation Speed</label>
+                        <input type="range" id="speedSlider" class="form-range" min="200" max="1500" value="700" step="100">
+                    </div>
+                    <button id="runBtn" class="btn-primary-custom w-100" onclick="runConversion()">▶ Run Conversion</button>
+
+                    <!-- Result -->
+                    <div id="resultBox" class="mt-4" style="display:none;">
+                        <label style="color:var(--text-secondary);font-size:13px;">Result</label>
+                        <div class="form-control-custom" style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--accent-emerald);" id="resultText"></div>
+                    </div>
+                </div>
+
+                <!-- Step Log -->
+                <div class="glass-card mt-4 fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">Step-by-Step Log</h5>
+                    <div class="step-log" id="stepLog">
+                        <div class="step" style="color:var(--text-muted);">Click "Run" to start...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization -->
+            <div class="col-lg-7">
+                <div class="glass-card fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">Stack Visualization</h5>
+                    <div class="d-flex gap-4 align-items-start">
+                        <!-- Current Character -->
+                        <div class="text-center">
+                            <div style="color:var(--text-muted);font-size:12px;margin-bottom:8px;">Current Char</div>
+                            <div id="currentChar" style="width:60px;height:60px;background:var(--gradient-primary);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:white;box-shadow:var(--shadow-glow);">-</div>
+                        </div>
+                        <!-- Stack -->
+                        <div class="flex-grow-1">
+                            <div style="color:var(--text-muted);font-size:12px;margin-bottom:8px;text-align:center;">Operator Stack</div>
+                            <div class="stack-container" id="stackViz">
+                                <div style="color:var(--text-muted);font-size:13px;">Empty</div>
+                            </div>
+                        </div>
+                        <!-- Output -->
+                        <div class="text-center">
+                            <div style="color:var(--text-muted);font-size:12px;margin-bottom:8px;">Output</div>
+                            <div id="outputDisplay" style="min-width:120px;padding:16px;background:var(--bg-glass);border:1px solid var(--border-color);border-radius:var(--radius-md);font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:var(--accent-emerald);min-height:60px;display:flex;align-items:center;justify-content:center;word-break:break-all;">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C++ Code -->
+                <div class="glass-card mt-4 fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">💻 C++ Implementation</h5>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="filename">expression_converter.cpp</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="comment">// Infix to Postfix using Stack</span>
+<span class="keyword">string</span> <span class="function">infixToPostfix</span>(<span class="keyword">string</span> infix) {
+    <span class="type">stack</span>&lt;<span class="keyword">char</span>&gt; st;
+    <span class="keyword">string</span> postfix = <span class="string">""</span>;
+
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; infix.<span class="function">length</span>(); i++) {
+        <span class="keyword">char</span> ch = infix[i];
+
+        <span class="keyword">if</span> (<span class="function">isOperand</span>(ch)) {
+            postfix <span class="operator">+=</span> ch;  <span class="comment">// Add operand to output</span>
+        }
+        <span class="keyword">else if</span> (ch <span class="operator">==</span> <span class="string">'('</span>) {
+            st.<span class="function">push</span>(ch);  <span class="comment">// Push '(' to stack</span>
+        }
+        <span class="keyword">else if</span> (ch <span class="operator">==</span> <span class="string">')'</span>) {
+            <span class="keyword">while</span> (!st.<span class="function">empty</span>() <span class="operator">&&</span> st.<span class="function">top</span>() <span class="operator">!=</span> <span class="string">'('</span>) {
+                postfix <span class="operator">+=</span> st.<span class="function">top</span>();
+                st.<span class="function">pop</span>();
+            }
+            st.<span class="function">pop</span>();  <span class="comment">// Remove '('</span>
+        }
+        <span class="keyword">else if</span> (<span class="function">isOperator</span>(ch)) {
+            <span class="keyword">while</span> (!st.<span class="function">empty</span>() <span class="operator">&&</span> <span class="function">precedence</span>(st.<span class="function">top</span>()) <span class="operator">&gt;=</span> <span class="function">precedence</span>(ch)) {
+                postfix <span class="operator">+=</span> st.<span class="function">top</span>();
+                st.<span class="function">pop</span>();
+            }
+            st.<span class="function">push</span>(ch);
+        }
+    }
+    <span class="keyword">while</span> (!st.<span class="function">empty</span>()) {
+        postfix <span class="operator">+=</span> st.<span class="function">top</span>(); st.<span class="function">pop</span>();
+    }
+    <span class="keyword">return</span> postfix;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center mt-5 pb-4" style="color:var(--text-muted); font-size:13px;">
+            <p>&copy; 2026 ByteAcademy</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/expression.js"></script>
+</body>
+</html>

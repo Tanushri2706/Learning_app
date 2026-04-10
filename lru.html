@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LRU Cache Simulator - Doubly Linked List and Hash Map visualization">
+    <title>LRU Cache | ByteAcademy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <button class="sidebar-toggle" aria-label="Toggle Menu">☰</button>
+    <div class="sidebar-overlay"></div>
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">💡</div>
+            <div><h2>ByteAcademy</h2><small>Learn Byte by Byte</small></div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-section-title">Overview</div>
+            <a href="index.html" class="nav-link"><span class="nav-icon">📊</span> Dashboard</a>
+            <div class="nav-section-title">Visualizers</div>
+            <a href="expression.html" class="nav-link"><span class="nav-icon">📚</span> Expression Converter</a>
+            <a href="array.html" class="nav-link"><span class="nav-icon">📊</span> Array Operations</a>
+            <a href="lru.html" class="nav-link"><span class="nav-icon">💾</span> LRU Cache</a>
+            <a href="graph.html" class="nav-link"><span class="nav-icon">🔗</span> Graph Traversal</a>
+            <div class="nav-section-title">Concepts</div>
+            <a href="oop.html" class="nav-link"><span class="nav-icon">🏗️</span> OOP in C++</a>
+</div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>LRU Cache Simulator</h1>
+                <p>Doubly Linked List + Hash Map implementation</p>
+            </div>
+            <button class="theme-toggle" aria-label="Toggle Theme">☀️</button>
+        </div>
+
+        <div class="theory-box fade-in mb-4">
+            <h4>📖 How LRU Cache Works</h4>
+            <p><strong>LRU (Least Recently Used)</strong> evicts the least recently accessed item when the cache is full.</p>
+            <p><strong>Data Structure</strong>: A <strong>Doubly Linked List</strong> maintains order (head = most recent, tail = least recent), and a <strong>Hash Map</strong> provides O(1) key lookup. Together, both GET and PUT operations run in O(1) time.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Controls -->
+            <div class="col-lg-4">
+                <div class="glass-card fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">Controls</h5>
+                    <div class="mb-3">
+                        <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Cache Capacity</label>
+                        <input type="number" id="capacityInput" class="form-control-custom" value="3" min="1" max="10">
+                    </div>
+                    <button class="btn-primary-custom w-100 mb-4" onclick="initCache()">🔄 Initialize Cache</button>
+
+                    <hr style="border-color:var(--border-color);">
+
+                    <div class="mb-3 mt-3">
+                        <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Operation</label>
+                        <select id="opType" class="form-select-custom" onchange="toggleValueField()">
+                            <option value="put">PUT (key, value)</option>
+                            <option value="get">GET (key)</option>
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Key</label>
+                            <input type="number" id="keyInput" class="form-control-custom" placeholder="Key" value="1">
+                        </div>
+                        <div class="col-6" id="valueGroup">
+                            <label class="form-label" style="color:var(--text-secondary);font-size:13px;">Value</label>
+                            <input type="number" id="valueInput" class="form-control-custom" placeholder="Value" value="100">
+                        </div>
+                    </div>
+                    <button class="btn-primary-custom w-100" onclick="executeOp()">▶ Execute</button>
+
+                    <!-- Status -->
+                    <div id="statusBox" class="mt-3" style="display:none;">
+                        <div class="form-control-custom text-center" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;" id="statusText"></div>
+                    </div>
+                </div>
+
+                <!-- Operation History -->
+                <div class="glass-card mt-4 fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">Operation Log</h5>
+                    <div class="step-log" id="opLog" style="max-height:250px;">
+                        <div class="step" style="color:var(--text-muted);">Initialize cache to begin...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization -->
+            <div class="col-lg-8">
+                <!-- Cache Blocks -->
+                <div class="glass-card fade-in">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 style="font-weight:700;margin:0;">Cache State</h5>
+                        <div>
+                            <span class="badge-hit me-2">HIT</span>
+                            <span class="badge-miss">MISS</span>
+                        </div>
+                    </div>
+                    <div style="color:var(--text-muted);font-size:12px;text-align:center;margin-bottom:8px;">MRU (Most Recent) ← → LRU (Least Recent)</div>
+                    <div class="cache-container" id="cacheViz">
+                        <div style="color:var(--text-muted);font-size:13px;">Click "Initialize Cache"</div>
+                    </div>
+                </div>
+
+                <!-- Linked List Visualization -->
+                <div class="glass-card mt-4 fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">Doubly Linked List</h5>
+                    <div id="linkedListViz" style="display:flex;align-items:center;justify-content:center;gap:4px;min-height:80px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:14px;">
+                        <span style="color:var(--text-muted);">HEAD ↔ TAIL</span>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="row g-3 mt-0">
+                    <div class="col-4">
+                        <div class="glass-card text-center fade-in">
+                            <div style="font-size:24px;font-weight:800;color:var(--accent-emerald);" id="hitCount">0</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Hits</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="glass-card text-center fade-in">
+                            <div style="font-size:24px;font-weight:800;color:var(--accent-rose);" id="missCount">0</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Misses</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="glass-card text-center fade-in">
+                            <div style="font-size:24px;font-weight:800;color:var(--accent-amber);" id="evictCount">0</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Evictions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C++ Code -->
+                <div class="glass-card mt-4 fade-in">
+                    <h5 class="mb-3" style="font-weight:700;">💻 C++ Implementation</h5>
+                    <div class="code-block">
+                        <div class="code-block-header">
+                            <span class="filename">lru_cache.cpp</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="keyword">class</span> <span class="type">LRUCache</span> {
+    <span class="keyword">int</span> capacity;
+    <span class="type">Node</span>* head;  <span class="comment">// Dummy head (MRU side)</span>
+    <span class="type">Node</span>* tail;  <span class="comment">// Dummy tail (LRU side)</span>
+    <span class="type">unordered_map</span>&lt;<span class="keyword">int</span>, <span class="type">Node</span>*&gt; cache;
+
+    <span class="keyword">void</span> <span class="function">addToFront</span>(<span class="type">Node</span>* node) {
+        node-&gt;next = head-&gt;next;
+        node-&gt;prev = head;
+        head-&gt;next-&gt;prev = node;
+        head-&gt;next = node;
+    }
+
+    <span class="keyword">void</span> <span class="function">removeNode</span>(<span class="type">Node</span>* node) {
+        node-&gt;prev-&gt;next = node-&gt;next;
+        node-&gt;next-&gt;prev = node-&gt;prev;
+    }
+
+    <span class="keyword">int</span> <span class="function">get</span>(<span class="keyword">int</span> key) {
+        <span class="keyword">if</span> (cache.<span class="function">find</span>(key) != cache.<span class="function">end</span>()) {
+            <span class="function">moveToFront</span>(cache[key]);
+            <span class="keyword">return</span> cache[key]-&gt;value; <span class="comment">// HIT</span>
+        }
+        <span class="keyword">return</span> <span class="number">-1</span>; <span class="comment">// MISS</span>
+    }
+
+    <span class="keyword">void</span> <span class="function">put</span>(<span class="keyword">int</span> key, <span class="keyword">int</span> val) {
+        <span class="keyword">if</span> (cache.<span class="function">count</span>(key)) {
+            cache[key]-&gt;value = val;
+            <span class="function">moveToFront</span>(cache[key]);
+        } <span class="keyword">else</span> {
+            <span class="keyword">if</span> (size &gt;= capacity) {
+                <span class="comment">// Evict LRU (node before tail)</span>
+                <span class="type">Node</span>* lru = tail-&gt;prev;
+                <span class="function">removeNode</span>(lru);
+                cache.<span class="function">erase</span>(lru-&gt;key);
+            }
+            <span class="type">Node</span>* n = <span class="keyword">new</span> <span class="type">Node</span>(key, val);
+            <span class="function">addToFront</span>(n);
+            cache[key] = n;
+        }
+    }
+};</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center mt-5 pb-4" style="color:var(--text-muted); font-size:13px;">
+            <p>&copy; 2026 ByteAcademy</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/lru.js"></script>
+</body>
+</html>
